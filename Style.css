@@ -1,0 +1,370 @@
+/* ==========================================================================
+   THE ONLY PART YOU NEED AT FIRST
+
+   These are variables. Change a value here and it updates everywhere it's
+   used below. Try changing --select to #0B6BCB and reloading the page.
+   ========================================================================== */
+
+:root {
+  --paper:   #EDEEF0;  /* page background — the gray of a CAD viewport */
+  --panel:   #F7F8F9;  /* cards, slightly lighter than the page */
+  --ink:     #16181C;  /* main text */
+  --graphite:#666C74;  /* secondary text */
+  --rule:    #C7CBD1;  /* hairlines and borders */
+  --grid:    #E2E4E8;  /* the faint graph-paper grid */
+  --select:  #E8590C;  /* accent. machine-safety orange. used sparingly */
+
+  --display: 'Archivo', system-ui, sans-serif;      /* headings */
+  --body:    'Source Sans 3', system-ui, sans-serif; /* paragraphs */
+  --mono:    'JetBrains Mono', ui-monospace, monospace; /* labels, numbers */
+}
+
+
+/* ==========================================================================
+   RESET — makes every browser start from the same place
+   ========================================================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* padding counts inside an element's width */
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background-color: var(--paper);
+
+  /* Two sets of lines — horizontal and vertical — drawn 32px apart.
+     That's the graph-paper effect. Delete these 5 lines to remove it. */
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 32px 32px;
+
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--ink);
+  text-decoration-color: var(--select);
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--select);
+}
+
+/* Keyboard users need to see where they are. Don't delete this. */
+a:focus-visible,
+.button:focus-visible {
+  outline: 2px solid var(--select);
+  outline-offset: 3px;
+}
+
+
+/* ==========================================================================
+   SHARED LAYOUT
+
+   Sections are centred with a max width so lines don't run too long to read.
+   ========================================================================== */
+
+.topbar,
+.hero,
+.work,
+.about,
+.footer {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding-left: 32px;
+  padding-right: 32px;
+}
+
+/* The small uppercase label above each section. */
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--graphite);
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 40px;
+}
+
+
+/* ==========================================================================
+   TOP BAR
+   ========================================================================== */
+
+.topbar {
+  display: flex;                  /* puts children in a row */
+  justify-content: space-between; /* one at each end */
+  align-items: center;
+  padding-top: 28px;
+  padding-bottom: 28px;
+}
+
+.mark {
+  font-family: var(--mono);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+}
+
+.nav {
+  display: flex;
+  gap: 28px;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+}
+
+.nav a {
+  text-decoration: none;
+  color: var(--graphite);
+}
+
+.nav a:hover {
+  color: var(--select);
+}
+
+
+/* ==========================================================================
+   HERO
+   ========================================================================== */
+
+.hero {
+  padding-top: 80px;
+  padding-bottom: 120px;
+}
+
+/* --- the dimension line ---------------------------------------------------
+   Three pieces in a row: a tick, a long rule, a tick. The label sits on top
+   of the rule with a background the same colour as the page, which "erases"
+   the line behind the text. Same trick a drafting program uses.
+   ------------------------------------------------------------------------ */
+
+.dim {
+  display: flex;
+  align-items: center;
+  max-width: 560px;
+  margin-bottom: 24px;
+}
+
+.dim-tick {
+  width: 1px;
+  height: 14px;
+  background: var(--graphite);
+  flex-shrink: 0;
+}
+
+.dim-line {
+  flex: 1;                  /* take up all remaining space */
+  height: 1px;
+  background: var(--graphite);
+  display: flex;
+  justify-content: center;
+}
+
+.dim-label {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  color: var(--graphite);
+  background: var(--paper);
+  padding: 0 12px;
+  transform: translateY(-50%); /* lift it so it sits centred on the line */
+  white-space: nowrap;
+}
+
+.hero-name {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(3rem, 11vw, 6.5rem); /* grows with the screen, within limits */
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  margin-bottom: 28px;
+}
+
+.hero-blurb {
+  max-width: 44ch;  /* about 44 characters per line — comfortable to read */
+  color: var(--graphite);
+  margin-bottom: 36px;
+}
+
+.button {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  color: var(--ink);
+  padding: 12px 22px;
+  border: 1px solid var(--ink);
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.button:hover {
+  background: var(--select);
+  border-color: var(--select);
+  color: #fff;
+}
+
+
+/* ==========================================================================
+   WORK GRID
+   ========================================================================== */
+
+.work {
+  padding-bottom: 120px;
+}
+
+.grid {
+  display: grid;
+  /* as many columns as fit, each at least 280px wide */
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1px;                    /* the 1px gap + borders reads as a drawn grid */
+  background: var(--rule);
+  border: 1px solid var(--rule);
+}
+
+.card {
+  background: var(--panel);
+  padding: 28px 26px 24px;
+  display: flex;
+  flex-direction: column;      /* stack children top to bottom */
+  gap: 12px;
+  transition: background-color 0.15s;
+}
+
+.card:hover {
+  background: #fff;
+}
+
+.card-id {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  color: var(--select);
+}
+
+.card-title {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 1.375rem;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.card-text {
+  font-size: 0.9375rem;
+  color: var(--graphite);
+  flex-grow: 1;   /* pushes the tags and status down to the bottom */
+}
+
+.tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tags li {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  color: var(--graphite);
+  border: 1px solid var(--rule);
+  padding: 3px 8px;
+}
+
+.status {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding-top: 10px;
+  border-top: 1px solid var(--rule);
+}
+
+.status-wip {
+  color: var(--graphite);
+}
+
+
+/* ==========================================================================
+   ABOUT
+   ========================================================================== */
+
+.about {
+  padding-bottom: 120px;
+}
+
+.about-body {
+  max-width: 58ch;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 28px;
+  padding-bottom: 48px;
+  border-top: 1px solid var(--rule);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--graphite);
+}
+
+
+/* ==========================================================================
+   SMALL SCREENS
+
+   Anything inside this block only applies when the window is 640px or narrower.
+   ========================================================================== */
+
+@media (max-width: 640px) {
+  .topbar,
+  .hero,
+  .work,
+  .about,
+  .footer {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .hero {
+    padding-top: 48px;
+    padding-bottom: 80px;
+  }
+
+  .work,
+  .about {
+    padding-bottom: 80px;
+  }
+}
+
+
+/* Respect people who've turned off animation in their system settings. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+  }
+}

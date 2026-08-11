@@ -1,11 +1,130 @@
+<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adhyayan Agarwal — Engineering Portfolio</title>
+
+  <!-- Fonts. Delete these two lines and the site still works, just with default fonts. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=JetBrains+Mono:wght@400;500&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- This is the line that connects your CSS file to your HTML. -->
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-    <h1>My Portfolio</h1>
-    <p>Welcome! These are the projects I want to showcase that I have either completed or have been working on.</p>
+
+  <header class="topbar">
+    <span class="mark">A.A.</span>
+    <nav class="nav">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="mailto:you@example.com">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+
+      <!-- The dimension line. Same way you'd annotate a part in a CAD drawing. -->
+      <div class="dim">
+        <span class="dim-tick"></span>
+        <span class="dim-line"><span class="dim-label">MECHANICAL · EMBEDDED · SOFTWARE</span></span>
+        <span class="dim-tick"></span>
+      </div>
+
+      <h1 class="hero-name">Adhyayan<br>Agarwal</h1>
+
+      <p class="hero-blurb">
+        Engineering undergrad at Brown, headed toward robotics. This is where I
+        keep the things I've built — mechanisms, circuits, simulations, and the
+        occasional piece of art that had nothing to do with a problem set.
+      </p>
+
+      <a class="button" href="#work">See the work</a>
+    </section>
+
+    <!-- ============ WORK ============ -->
+    <section class="work" id="work">
+      <p class="eyebrow">Selected work</p>
+
+      <div class="grid">
+
+        <article class="card">
+          <span class="card-id">PRJ&mdash;01</span>
+          <h2 class="card-title">Gravity Sandbox</h2>
+          <p class="card-text">
+            A physics playground in the browser. Drag the gravity slider, drop
+            bodies, watch them collide and settle. Built to get the collision
+            math right, not to look easy.
+          </p>
+          <ul class="tags">
+            <li>JavaScript</li><li>Canvas</li><li>Physics</li>
+          </ul>
+          <span class="status status-wip">In progress</span>
+        </article>
+
+        <article class="card">
+          <span class="card-id">PRJ&mdash;02</span>
+          <h2 class="card-title">Project title</h2>
+          <p class="card-text">
+            Two or three sentences. What it does, what was hard about it, and
+            what you'd do differently. Skip the adjectives — the constraint you
+            solved is the interesting part.
+          </p>
+          <ul class="tags">
+            <li>CAD</li><li>Fusion 360</li>
+          </ul>
+          <span class="status status-wip">In progress</span>
+        </article>
+
+        <article class="card">
+          <span class="card-id">PRJ&mdash;03</span>
+          <h2 class="card-title">Project title</h2>
+          <p class="card-text">
+            Copy this whole &lt;article&gt; block in index.html to add another
+            project. Change the number, the title, the text, and the tags.
+          </p>
+          <ul class="tags">
+            <li>Embedded C</li><li>Sensors</li>
+          </ul>
+          <span class="status status-wip">In progress</span>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="about" id="about">
+      <p class="eyebrow">About</p>
+      <div class="about-body">
+        <p>
+          I study engineering at Brown, with coursework across mechanical design,
+          embedded systems, and computer science. Starting fall 2026 I'll be TAing
+          in the CS department.
+        </p>
+        <p>
+          Robotics is the direction I'm heading — the part where mechanism, control,
+          and code have to agree with each other. Most of what's on this page is me
+          working toward that from one angle or another.
+        </p>
+        <p>
+          Reach me at <a href="mailto:you@example.com">you@example.com</a>, or on
+          <a href="https://github.com/adhyayanag25">GitHub</a>.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <span>Adhyayan Agarwal</span>
+    <span>Built by hand · 2026</span>
+  </footer>
+
 </body>
 </html>
